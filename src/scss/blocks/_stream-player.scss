@@ -1,0 +1,225 @@
+// src/scss/blocks/_stream-player.scss
+@use "sass:map";
+@use "../settings" as settings;
+
+// Root wrapper for the streaming viewer block
+.sv {
+  padding: map.get(settings.$space-scale, lg);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-main);
+}
+
+// Inner shell
+.sv-shell {
+  max-width: 60rem; // ~960px
+  margin-inline: auto;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border-subtle);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.6);
+}
+
+// Header
+.sv-header {
+  padding-block: map.get(settings.$space-scale, sm);
+  padding-inline: map.get(settings.$space-scale, md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: map.get(settings.$space-scale, md);
+  background-color: var(--color-surface);
+}
+
+.sv-meta small {
+  display: block;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-size: map.get(settings.$font-size-scale, 1);
+}
+
+.sv-meta strong {
+  display: block;
+  font-size: map.get(settings.$font-size-scale, 2);
+}
+
+// Right-side format meta
+.sv-format {
+  text-align: right;
+  font-size: map.get(settings.$font-size-scale, 1);
+  line-height: 1.2;
+}
+
+.sv-format__primary {
+  color: var(--color-text-main);
+}
+
+.sv-format__secondary {
+  color: var(--color-text-muted);
+}
+
+// Video stage
+.sv-stage {
+  position: relative;
+  background-color: #000; // intent: true black for video surface
+}
+
+.sv-stage video {
+  display: block;
+  width: 100%;
+  background-color: #000; // fallback when no frames
+}
+
+// Live pill
+.sv-live-pill {
+  position: absolute;
+  inset-block-start: map.get(settings.$space-scale, sm);
+  inset-inline-end: map.get(settings.$space-scale, sm);
+  padding-block: 0.25rem;
+  padding-inline: 0.75rem;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.7);
+  font-size: map.get(settings.$font-size-scale, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+// Overlay controls
+.sv-overlay-controls {
+  position: absolute;
+  inset-block-end: 3.5rem; // ~60px
+  inset-inline-start: map.get(settings.$space-scale, sm);
+  display: flex;
+  align-items: center;
+  gap: map.get(settings.$space-scale, sm);
+}
+
+// Buttons (scoped to this block to avoid conflicts with global .button)
+.sv .btn {
+  appearance: none;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-subtle);
+  background-color: rgba(0, 0, 0, 0.7);
+  color: var(--color-text-main);
+  padding-inline: map.get(settings.$space-scale, sm);
+  padding-block: map.get(settings.$space-scale, xs);
+  min-width: 2.75rem;  // ~44px
+  min-height: 2.75rem; // WCAG target size
+  cursor: pointer;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.sv .btn--icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+}
+
+.sv .btn--primary {
+  background-color: var(--color-brand-primary);
+  border-color: var(--color-brand-primary);
+  color: var(--color-text-on-brand);
+
+  &:hover {
+    background-color: var(--color-brand-primary-strong);
+  }
+}
+
+// Bottom controls region
+.sv-controls {
+  padding-block: map.get(settings.$space-scale, sm);
+  padding-inline: map.get(settings.$space-scale, md);
+  border-top: 1px solid var(--color-border-subtle);
+  background-color: var(--color-surface-soft);
+}
+
+// Flex rows
+.sv-row {
+  display: flex;
+  align-items: center;
+  gap: map.get(settings.$space-scale, sm);
+}
+
+.sv-row--stacked {
+  margin-block-end: map.get(settings.$space-scale, sm);
+}
+
+.sv-row--spread {
+  justify-content: space-between;
+}
+
+// Growable cell
+.sv-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+// Seek range
+.sv-range {
+  width: 100%;
+  accent-color: var(--color-accent);
+}
+
+// Times
+.sv-times {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 0.25rem;
+  font-size: map.get(settings.$font-size-scale, 1);
+  color: var(--color-text-muted);
+}
+
+.sv-times__duration {
+  color: var(--color-text-subtle);
+}
+
+// Playback speed pill-style button
+.sv .pill {
+  border-radius: 0.375rem;
+  border: 1px solid var(--color-border-subtle);
+  background-color: transparent;
+  color: var(--color-text-main);
+  padding-inline: map.get(settings.$space-scale, sm);
+  padding-block: map.get(settings.$space-scale, xs);
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-size: map.get(settings.$font-size-scale, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.sv .pill[aria-pressed="true"] {
+  background-color: var(--color-surface);
+  color: var(--color-brand-primary);
+  border-color: var(--color-brand-primary);
+  font-weight: map.get(settings.$font-weight-scale, bold);
+  letter-spacing: 0.08em;
+}
+
+// Timecode + "Next" region
+.sv-timecode {
+  font-size: map.get(settings.$font-size-scale, 1);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+// Focus styles scoped to this block
+.sv button:focus-visible,
+.sv input[type="range"]:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
