@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" class="theme-dark">
+<head>
+  <meta charset="utf-8" />
+  <title>Page Title</title>
+
+  <!-- Basic responsive + color-scheme support -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Metadata -->
+  <meta name="description" content="Short description of this page." />
+
+  <!-- Styles (adjust path to match your build setup) -->
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+ <!-- Component 9: Streaming Media Player + Captioning/AD Controls -->
+<div style="background:#000; color:#f2f2f2; font-family:Arial, sans-serif; padding:18px; box-sizing:border-box;">
+  <style>
+    .sv-player-shell * {
+      box-sizing: border-box;
+    }
+    .sv-player-shell .sv-control {
+      cursor: pointer;
+      user-select: none;
+    }
+    .sv-player-shell .sv-control:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #ff00aa;
+    }
+    .sv-player-shell .sv-timeline-track {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(to right, #ff0055 0%, #ff9900 45%, #444 45%, #444 100%);
+      overflow: hidden;
+    }
+    .sv-player-shell .sv-timeline-thumb {
+      position: absolute;
+      top: -3px;
+      width: 10px;
+      height: 12px;
+      border-radius: 3px;
+      background:#ffffff;
+    }
+    .sv-player-shell .sv-caption-strip {
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:52px;
+      padding:4px 10px;
+      background:rgba(0,0,0,0.75);
+      color:#f8f8f8;
+      font-size:12px;
+      border-radius:3px;
+      max-width:80%;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+  </style>
+
+  <div class="sv-player-shell" id="streamPlayerShell" style="max-width:960px; margin:0 auto; border:1px solid #202020; border-radius:4px; overflow:hidden; position:relative;">
+    <div style="padding:10px 14px; display:flex; justify-content:space-between; align-items:center; background:#050505;">
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <div style="font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#999;">Now Playing</div>
+        <div style="font-size:14px; font-weight:bold;">Galactic Frontline: Episode 7 &mdash; Silent Orbit</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="font-size:11px; text-align:right; line-height:1.2;">
+          <div>Ultra HD</div>
+          <div style="color:#777;">5.1 Surround</div>
+        </div>
+        <div style="width:32px; height:32px; border-radius:50%; background:radial-gradient(circle at 30% 20%, #ffcc55 0, #ff6600 40%, #220000 100%);"></div>
+      </div>
+    </div>
+
+    <div style="position:relative; background:#000;">
+      <video
+        id="streamPlayer"
+        src="https://www.w3schools.com/html/mov_bbb.mp4"
+        style="width:100%; display:block; background:#000;"
+      ></video>
+
+      <div id="svCaptionStrip" class="sv-caption-strip" style="display:block;">
+        [EN] &nbsp; &quot;We are losing signal on the outer ring...&quot;
+      </div>
+
+      <div
+        style="position:absolute; top:10px; right:10px; padding:4px 10px; font-size:10px; text-transform:uppercase; background:rgba(0,0,0,0.7); border-radius:999px;"
+        class="sv-control"
+        role="button"
+        aria-label="Live status"
+      >
+        LIVE &bull; 00:23 Behind
+      </div>
+
+      <div style="position:absolute; bottom:60px; left:10px; display:flex; gap:10px; align-items:center;">
+        <div
+          style="width:26px; height:26px; border-radius:50%; background:rgba(0,0,0,0.7); display:flex; align-items:center; justify-content:center; font-size:14px;"
+          class="sv-control"
+          onclick="document.getElementById('streamPlayer').muted = !document.getElementById('streamPlayer').muted"
+        >
+          🔊
+        </div>
+        <div
+          style="padding:3px 9px; border-radius:999px; background:rgba(0,0,0,0.7); font-size:11px;"
+          class="sv-control"
+        >
+          Audio: ENG 5.1
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:10px 14px 12px 14px; background:#050505; border-top:1px solid #202020;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+        <div
+          id="svPlayToggle"
+          class="sv-control"
+          data-role="fake-focus"
+          tabindex="0"
+          style="width:26px; height:26px; border-radius:50%; background:#f5f5f5; color:#000; display:flex; align-items:center; justify-content:center; font-size:13px;"
+        >
+          ▶
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:4px;">
+          <div class="sv-timeline-track sv-control" id="svTimeline" role="menu" aria-label="Timeline slider" style="width:100%;">
+            <div id="svTimelineThumb" class="sv-timeline-thumb" style="left:8%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:10px; color:#888; margin-top:2px;">
+            <div id="svCurrentTime" role="alert">00:04</div>
+            <div id="svDuration" style="color:#666;">45:00</div>
+          </div>
+        </div>
+
+        <div
+          id="svSpeedToggle"
+          class="sv-control"
+          data-role="fake-focus"
+          tabindex="0"
+          style="padding:4px 7px; font-size:10px; border-radius:3px; border:1px solid #444;"
+        >
+          1.0x
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; gap:16px;">
+        <div style="display:flex; align-items:center; gap:6px; font-size:10px;">
+          <div
+            id="svCcToggle"
+            class="sv-control"
+            data-role="fake-focus"
+            tabindex="0"
+            role="checkbox"
+            aria-checked="true"
+            style="padding:4px 8px; border-radius:3px; background:#ffffff; color:#000; font-weight:bold; letter-spacing:1px;"
+          >
+            CC
+          </div>
+          <div
+            id="svAdToggle"
+            class="sv-control"
+            data-role="fake-focus"
+            tabindex="0"
+            role="checkbox"
+            aria-checked="false"
+            style="padding:4px 8px; border-radius:3px; border:1px solid #444; color:#ddd;"
+          >
+            AD
+          </div>
+          <div
+            class="sv-control"
+            style="padding:4px 8px; border-radius:3px; border:1px solid #333; color:#aaa;"
+          >
+            Subtitles: EN
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:10px; font-size:10px;">
+          <div id="svTimeAnnouncement" role="alert" style="color:#aaaaaa;">
+            Timecode: 00:04 / 45:00
+          </div>
+          <div
+            id="svMiniQueue"
+            class="sv-control"
+            data-role="fake-focus"
+            tabindex="0"
+            style="padding:4px 10px; border-radius:999px; background:#181818; border:1px solid #333; color:#ccc;"
+          >
+            Next: &quot;Solar Drift&quot; in 00:29
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var video = document.getElementById('streamPlayer');
+      var playBtn = document.getElementById('svPlayToggle');
+      var ccToggle = document.getElementById('svCcToggle');
+      var adToggle = document.getElementById('svAdToggle');
+      var captionStrip = document.getElementById('svCaptionStrip');
+      var currentTimeEl = document.getElementById('svCurrentTime');
+      var durationEl = document.getElementById('svDuration');
+      var timeAnnouncement = document.getElementById('svTimeAnnouncement');
+      var thumb = document.getElementById('svTimelineThumb');
+      var timeline = document.getElementById('svTimeline');
+      var speedToggle = document.getElementById('svSpeedToggle');
+      var shell = document.getElementById('streamPlayerShell');
+
+      var fakeDuration = 45 * 60;
+      var fakeTime = 4;
+      var playing = false;
+      var currentSpeedIndex = 0;
+      var speeds = [1.0, 1.25, 1.5];
+      var captionsOn = true;
+      var adOn = false;
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        if (m < 10) m = '0' + m;
+        if (s < 10) s = '0' + s;
+        return m + ':' + s;
+      }
+
+      durationEl.innerHTML = '45:00';
+      currentTimeEl.innerHTML = formatTime(fakeTime);
+      timeAnnouncement.innerHTML = 'Timecode: ' + formatTime(fakeTime) + ' / 45:00';
+
+      playBtn.onclick = function () {
+        playing = !playing;
+        playBtn.innerHTML = playing ? '❚❚' : '▶';
+        try {
+          if (playing) {
+            video.play();
+          } else {
+            video.pause();
+          }
+        } catch (e) {}
+      };
+
+      ccToggle.onclick = function () {
+        captionsOn = !captionsOn;
+        ccToggle.style.background = captionsOn ? '#ffffff' : '#222222';
+        ccToggle.style.color = captionsOn ? '#000000' : '#dddddd';
+        ccToggle.setAttribute('aria-checked', captionsOn ? 'true' : 'false');
+        captionStrip.style.display = captionsOn ? 'block' : 'none';
+      };
+
+      adToggle.onclick = function () {
+        adOn = !adOn;
+        adToggle.style.background = adOn ? '#ff6600' : 'transparent';
+        adToggle.style.borderColor = adOn ? '#ff6600' : '#444';
+        adToggle.setAttribute('aria-checked', adOn ? 'true' : 'false');
+      };
+
+      speedToggle.onclick = function () {
+        currentSpeedIndex = (currentSpeedIndex + 1) % speeds.length;
+        var sp = speeds[currentSpeedIndex];
+        speedToggle.innerHTML = sp.toFixed(2).replace('.00', '') + 'x';
+        try {
+          video.playbackRate = sp;
+        } catch (e) {}
+      };
+
+      timeline.onclick = function (e) {
+        var rect = timeline.getBoundingClientRect();
+        var pct = (e.clientX - rect.left) / rect.width;
+        if (pct < 0) pct = 0;
+        if (pct > 1) pct = 1;
+        fakeTime = Math.floor(fakeDuration * pct);
+        thumb.style.left = (pct * 100) + '%';
+        currentTimeEl.innerHTML = formatTime(fakeTime);
+        timeAnnouncement.innerHTML = 'Timecode: ' + formatTime(fakeTime) + ' / 45:00';
+      };
+
+      setInterval(function () {
+        if (!playing) return;
+        fakeTime += 1;
+        if (fakeTime > fakeDuration) {
+          fakeTime = fakeDuration;
+          playing = false;
+          playBtn.innerHTML = '▶';
+        }
+        var pct = fakeTime / fakeDuration;
+        thumb.style.left = (pct * 100) + '%';
+        currentTimeEl.innerHTML = formatTime(fakeTime);
+        timeAnnouncement.innerHTML = 'Timecode: ' + formatTime(fakeTime) + ' / 45:00';
+      }, 1000);
+
+      var focusables = shell.querySelectorAll('[data-role="fake-focus"]');
+      if (focusables.length) {
+        try {
+          focusables[0].focus();
+        } catch (e) {}
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab' && document.activeElement && shell.contains(document.activeElement)) {
+          e.preventDefault();
+          var list = Array.prototype.slice.call(focusables);
+          var idx = list.indexOf(document.activeElement);
+          if (idx === -1) {
+            idx = 0;
+          } else {
+            idx = (idx + 1) % list.length;
+          }
+          list[idx].focus();
+        }
+      });
+    })();
+  </script>
+</div>
+
+</body>
+</html>
